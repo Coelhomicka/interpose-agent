@@ -11,7 +11,10 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-authors = [{ name = "Mickael Coelho" }]
+authors = [
+  { name = "Mickael Coelho" },
+  { name = "Medusa Cloud", email = "contato@medusacloud.com.br" },
+]
 keywords = [
   "secrets",
   "credentials",
@@ -61,11 +64,12 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Coelhomicka/interpose-agent"
-Repository = "https://github.com/Coelhomicka/interpose-agent"
-Issues = "https://github.com/Coelhomicka/interpose-agent/issues"
-Changelog = "https://github.com/Coelhomicka/interpose-agent/blob/main/CHANGELOG.md"
-"Threat Model" = "https://github.com/Coelhomicka/interpose-agent/blob/main/docs/en/THREAT_MODEL.md"
+Homepage = "https://github.com/MedusaCloud/interpose-agent"
+Repository = "https://github.com/MedusaCloud/interpose-agent"
+Issues = "https://github.com/MedusaCloud/interpose-agent/issues"
+Changelog = "https://github.com/MedusaCloud/interpose-agent/blob/main/CHANGELOG.md"
+"Threat Model" = "https://github.com/MedusaCloud/interpose-agent/blob/main/docs/en/THREAT_MODEL.md"
+"Medusa Cloud" = "https://medusacloud.com.br/"
 "Author GitHub" = "https://github.com/Coelhomicka"
 "Author LinkedIn" = "https://www.linkedin.com/in/mickael-coelho/"
 

@@ -14,7 +14,7 @@ Interpose is alpha software. Only the latest commit on `main` receives security 
 **Do not open a public issue for a vulnerability.**
 
 Report privately through
-[GitHub Security Advisories](https://github.com/Coelhomicka/interpose-agent/security/advisories/new).
+[GitHub Security Advisories](https://github.com/MedusaCloud/interpose-agent/security/advisories/new).
 
 If you cannot use GitHub, contact the maintainer on
 [LinkedIn](https://www.linkedin.com/in/mickael-coelho/) with `[interpose security]` in the first

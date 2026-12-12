@@ -4,9 +4,11 @@
 
 **Interposição de credenciais para agentes de IA não confiáveis.**
 
-[![CI](https://github.com/Coelhomicka/interpose-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Coelhomicka/interpose-agent/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/Coelhomicka/interpose-agent/actions/workflows/codeql.yml/badge.svg)](https://github.com/Coelhomicka/interpose-agent/actions/workflows/codeql.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Coelhomicka/interpose-agent/badge)](https://scorecard.dev/viewer/?uri=github.com/Coelhomicka/interpose-agent)
+Criado e mantido pela [Medusa Cloud](https://medusacloud.com.br/), a plataforma para construir, orquestrar e governar agentes de IA.
+
+[![CI](https://github.com/MedusaCloud/interpose-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/MedusaCloud/interpose-agent/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/MedusaCloud/interpose-agent/actions/workflows/codeql.yml/badge.svg)](https://github.com/MedusaCloud/interpose-agent/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/MedusaCloud/interpose-agent/badge)](https://scorecard.dev/viewer/?uri=github.com/MedusaCloud/interpose-agent)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
 [![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)](#status-do-projeto)
@@ -93,7 +95,7 @@ Com o [pipx](https://pipx.pypa.io), para o comando `interpose` funcionar em qual
 ```bash
 python -m pip install --user pipx
 python -m pipx ensurepath        # depois abra um terminal novo
-pipx install git+https://github.com/Coelhomicka/interpose-agent.git
+pipx install git+https://github.com/MedusaCloud/interpose-agent.git
 interpose setup                  # Windows: protege o vault (veja abaixo)
 ```
 
@@ -171,7 +173,7 @@ para o git são sinalizados: eles continuam no histórico, então rotacione-os.
 Bloqueie chaves novas em texto puro no commit com o [pre-commit](https://pre-commit.com):
 
 ```yaml
-- repo: https://github.com/Coelhomicka/interpose-agent
+- repo: https://github.com/MedusaCloud/interpose-agent
   rev: <tag ou commit>
   hooks:
     - id: interpose-scan
@@ -585,6 +587,13 @@ serviço no Linux e no macOS.
 
 Para relatar uma vulnerabilidade de segurança, siga o [SECURITY.md](SECURITY.md) em vez de abrir uma
 issue pública.
+
+## Sobre a Medusa Cloud
+
+O Interpose é desenvolvido pela [Medusa Cloud](https://medusacloud.com.br/), plataforma brasileira
+para construir, orquestrar e governar agentes de IA. Governar um agente começa pelo que ele consegue
+alcançar, e as credenciais vêm primeiro: o Interpose é a versão aberta e auditável dessa ideia. Mais
+projetos abertos da Medusa Cloud: [github.com/MedusaCloud](https://github.com/MedusaCloud).
 
 ## Licença
 
