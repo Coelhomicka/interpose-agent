@@ -176,6 +176,10 @@ def test_static_assets_are_served(setup):
 
     assert "boot()" in client.get("/app.js").text
     assert client.get("/app.css").status_code == 200
+    favicon = client.get("/favicon.svg")
+    assert favicon.status_code == 200
+    assert favicon.headers["content-type"].startswith("image/svg+xml")
+    assert "Medusa Cloud" in client.get("/").text
 
 
 def test_dashboard_reports_trimmed_value(setup):

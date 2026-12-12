@@ -54,6 +54,7 @@ CSRF_HEADER = "x-interpose-csrf"
 _STATIC_FILES = {
     "/app.js": "application/javascript; charset=utf-8",
     "/app.css": "text/css; charset=utf-8",
+    "/favicon.svg": "image/svg+xml",
 }
 _SECURITY_HEADERS = {
     "Content-Security-Policy": (
@@ -69,14 +70,18 @@ _SECURITY_HEADERS = {
 }
 
 _LOGIN_REQUIRED_PAGE = """<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Interpose</title>
+<html lang="en"><head><meta charset="utf-8"><title>Interpose · Medusa Cloud</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/app.css"></head>
 <body class="gate"><main class="gate-card">
-<h1>Interpose</h1>
+<h1><svg viewBox="0 0 512 512" aria-hidden="true" class="brand-mark">
+<circle cx="256" cy="256" r="256" fill="#42E7C3"/>
+<path d="M146 416C185 265 255 150 360 75L280 225H355L205 350Z" fill="#fff"/></svg><span translate="no">Interpose</span></h1>
 <p>{message}</p>
 <p>Open the link printed by <code>interpose up</code> in your terminal.
 Each link works once; restart <code>interpose up</code> for a new one.</p>
+<p class="gate-foot"><span translate="no">Interpose</span> is open source by <span translate="no">Medusa Cloud</span>.</p>
 </main></body></html>"""
 
 
