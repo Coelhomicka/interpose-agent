@@ -1,0 +1,12 @@
+{
+  "name": "interpose",
+  "description": "Teaches Claude Code to use credentials through Interpose: secret:// references, the local broker, [REDACTED] and 403 PolicyViolation.",
+  "author": {
+    "name": "Medusa Cloud",
+    "url": "https://medusacloud.com.br/"
+  },
+  "homepage": "https://github.com/MedusaCloud/interpose-agent",
+  "repository": "https://github.com/MedusaCloud/interpose-agent",
+  "license": "Apache-2.0",
+  "keywords": ["credentials", "secrets", "security", "agent-security", "interpose"]
+}

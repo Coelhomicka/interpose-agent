@@ -2,6 +2,8 @@
 
 | | English | Português (Brasil) |
 | --- | --- | --- |
+| Integrations · Integrações | [en/INTEGRATIONS.md](en/INTEGRATIONS.md) | [pt-br/INTEGRATIONS.md](pt-br/INTEGRATIONS.md) |
+| Guide · Guia | [en/GUIDE.md](en/GUIDE.md) | [pt-br/GUIDE.md](pt-br/GUIDE.md) |
 | Architecture · Arquitetura | [en/ARCHITECTURE.md](en/ARCHITECTURE.md) | [pt-br/ARCHITECTURE.md](pt-br/ARCHITECTURE.md) |
 | Threat model · Modelo de ameaças | [en/THREAT_MODEL.md](en/THREAT_MODEL.md) | [pt-br/THREAT_MODEL.md](pt-br/THREAT_MODEL.md) |
 | Security audit · Auditoria de segurança | [en/SECURITY_AUDIT.md](en/SECURITY_AUDIT.md) | [pt-br/SECURITY_AUDIT.md](pt-br/SECURITY_AUDIT.md) |

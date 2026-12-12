@@ -10,6 +10,28 @@ Entries that change a security guarantee are marked **[security]**.
 
 ## [Unreleased]
 
+### Integrations
+
+- **[security]** The `anthropic` policy template accepts the reference in `Authorization` as well as
+  `x-api-key`. The Python SDK 2.x sends the key as `Authorization: Bearer`, so policies made from the
+  old template answered `403 PolicyViolation`; add `- header: Authorization` to those by hand.
+- `docs/en/INTEGRATIONS.md` and `docs/pt-br/INTEGRATIONS.md`: recipes for Claude Code, Codex CLI,
+  Gemini CLI, editors, the OpenAI and Anthropic SDKs, LangChain, plain HTTP, `gh`/`git` and MCP
+  servers, each marked as checked end to end or expected. They document a known limitation: with a
+  policy for `api.anthropic.com`, Claude Code's own model traffic is opened by the `HTTPS_PROXY` mode
+  and denied once its conversation contains a `secret://` reference (use `--no-https-proxy`).
+- Claude Code plugin marketplace in the repository: `/plugin install interpose --marketplace
+  MedusaCloud/interpose-agent` installs the same skill as `interpose agents install --global`; a
+  test keeps the two identical.
+
+### Documentation
+
+- The README opens with an animated demo and a 60-second quickstart that needs no real API key
+  (a throwaway token and httpbin.org). Install instructions use `pipx install interpose`.
+- The in-depth sections (dashboard, CLI, existing projects, wrapping tools, Windows service,
+  transports, limited executor, administrative API) moved unchanged to `docs/en/GUIDE.md` and
+  `docs/pt-br/GUIDE.md`.
+
 ## [0.2.0] - 2026-12-11
 
 ### Project

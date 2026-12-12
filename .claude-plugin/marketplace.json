@@ -1,0 +1,20 @@
+{
+  "name": "medusacloud",
+  "owner": {
+    "name": "Medusa Cloud",
+    "url": "https://medusacloud.com.br/"
+  },
+  "metadata": {
+    "description": "Claude Code plugins from Medusa Cloud."
+  },
+  "plugins": [
+    {
+      "name": "interpose",
+      "source": "./plugins/claude-code",
+      "description": "Teaches Claude Code to use credentials through Interpose: secret:// references, the local broker, [REDACTED] and 403 PolicyViolation.",
+      "category": "security",
+      "homepage": "https://github.com/MedusaCloud/interpose-agent",
+      "license": "Apache-2.0"
+    }
+  ]
+}
