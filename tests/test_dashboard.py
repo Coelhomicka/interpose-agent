@@ -33,6 +33,13 @@ def test_requires_login(setup):
     assert client.get("/api/state").status_code == 401
 
 
+def test_login_gate_assets_are_public(setup):
+    _, _, client = setup
+
+    assert client.get("/app.css").status_code == 200
+    assert client.get("/favicon.svg").status_code == 200
+
+
 def test_login_token_is_single_use(setup):
     _, auth, client = setup
     login(client, auth)
@@ -176,6 +183,10 @@ def test_static_assets_are_served(setup):
 
     assert "boot()" in client.get("/app.js").text
     assert client.get("/app.css").status_code == 200
+    favicon = client.get("/favicon.svg")
+    assert favicon.status_code == 200
+    assert favicon.headers["content-type"].startswith("image/svg+xml")
+    assert "Medusa Cloud" in client.get("/").text
 
 
 def test_dashboard_reports_trimmed_value(setup):
