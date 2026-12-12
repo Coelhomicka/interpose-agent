@@ -12,6 +12,7 @@ import httpx
 from fastapi import FastAPI, Request
 from fastapi.responses import Response
 
+from .._version import __version__
 from ..container import RuntimeContainer, create_container
 from ..core.local_guard import browser_request_rejection, is_loopback_authority
 from ..core.policies import PolicyEngine, RequestLocation
@@ -238,7 +239,7 @@ def _located_references(
 def create_proxy_app(container: RuntimeContainer | None = None, *, upstream_verify: Any = True) -> FastAPI:
     """The broker. ``upstream_verify`` is passed to httpx (tests use a private CA)."""
     runtime = container or create_container()
-    app = FastAPI(title="Interpose Proxy", version="0.1.0")
+    app = FastAPI(title="Interpose Proxy", version=__version__)
 
     @app.api_route(
         "/{path:path}",

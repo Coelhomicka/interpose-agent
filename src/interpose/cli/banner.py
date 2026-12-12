@@ -8,10 +8,10 @@ old Windows code page, for example).
 
 from __future__ import annotations
 
-import importlib.metadata
-
 from rich.console import Console
 from rich.text import Text
+
+from .._version import __version__
 
 LOGO = (
     "██╗███╗   ██╗████████╗███████╗██████╗ ██████╗  ██████╗ ███████╗███████╗",
@@ -28,10 +28,7 @@ _END = (167, 139, 250)  # violet
 
 
 def _version() -> str:
-    try:
-        return importlib.metadata.version("interpose")
-    except importlib.metadata.PackageNotFoundError:
-        return "dev"
+    return __version__
 
 
 def _hex(rgb: tuple[int, int, int]) -> str:

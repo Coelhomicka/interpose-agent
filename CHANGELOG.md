@@ -10,6 +10,17 @@ Entries that change a security guarantee are marked **[security]**.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+### Project
+
+- The repository moved to the [MedusaCloud](https://github.com/MedusaCloud) organization; Interpose
+  is maintained by Medusa Cloud. Links, badges, install commands and project URLs follow the move.
+- The dashboard takes the Medusa Cloud visual identity: palette, mark, favicon. Brand names and
+  commands are marked so browser auto-translation leaves them intact.
+- The package version has a single source, `pyproject.toml`; the CLI banner and both FastAPI apps
+  read it from the installed metadata.
+
 ### Transparent HTTPS (`HTTPS_PROXY`)
 
 - **[security]** `interpose run` routes the agent's HTTP(S) through a second broker port (`9877`)
@@ -220,5 +231,6 @@ Initial implementation.
 - Administrative FastAPI application with no endpoint that returns a secret value.
 - `interpose-exec` limited compatibility mode for tools the broker cannot mediate.
 
-[Unreleased]: https://github.com/MedusaCloud/interpose-agent/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/MedusaCloud/interpose-agent/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/MedusaCloud/interpose-agent/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/MedusaCloud/interpose-agent/releases/tag/v0.1.0
