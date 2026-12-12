@@ -93,3 +93,21 @@ def test_run_refuses_an_elevated_shell(tmp_path, monkeypatch):
 
     assert result.exit_code == 1
     assert "administrator" in result.output
+
+
+def test_claude_code_plugin_ships_the_generated_skill():
+    # The marketplace plugin must teach exactly what `interpose agents install` writes.
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    marketplace = json.loads((root / ".claude-plugin" / "marketplace.json").read_text("utf-8"))
+    (entry,) = [plugin for plugin in marketplace["plugins"] if plugin["name"] == "interpose"]
+    plugin_root = root / entry["source"]
+    manifest = json.loads((plugin_root / ".claude-plugin" / "plugin.json").read_text("utf-8"))
+    assert manifest["name"] == "interpose"
+    skill = (plugin_root / "skills" / "interpose" / "SKILL.md").read_text("utf-8")
+    assert skill == agents.skill_document(), (
+        "plugins/claude-code/skills/interpose/SKILL.md is stale; regenerate it with "
+        "python -c \"from interpose.agents import skill_document; print(skill_document(), end='')\""
+    )

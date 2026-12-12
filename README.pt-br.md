@@ -106,6 +106,19 @@ PowerShell, use `-- powershell` e depois `$env:DEMO_TOKEN`, `$env:INTERPOSE_PROX
 arquivos `.env`) e inicie o seu agente no lugar do shell:
 `interpose run --profile session.yaml -- claude`. O [guia](docs/pt-br/GUIDE.md) cobre cada passo.
 
+## Use com o seu agente
+
+| Agente ou ferramenta | Como |
+| --- | --- |
+| Claude Code | `interpose run --profile session.yaml -- claude`, mais a skill: `/plugin install interpose --marketplace MedusaCloud/interpose-agent` |
+| Codex CLI, Gemini CLI | `interpose run --profile session.yaml -- codex` (ou `gemini`) |
+| VS Code, Cursor | feche todas as janelas e rode `interpose run --profile session.yaml -- code .` |
+| SDKs da OpenAI e da Anthropic, LangChain | a referência é a chave de API, o broker é a URL base |
+| `gh`, `git`, `curl`, servidores MCP | nada a mudar: o `HTTPS_PROXY` da sessão passa pelo broker |
+
+As [integrações](docs/pt-br/INTEGRATIONS.md) têm uma receita para cada um, com como foi verificada e
+as pegadinhas, como uma política para o host de modelo do próprio agente.
+
 ## Como funciona
 
 ```mermaid
@@ -211,6 +224,7 @@ Garantido hoje:
 
 ## Documentação
 
+- [Integrações](docs/pt-br/INTEGRATIONS.md) — Claude Code, Codex, editores, SDKs, CLIs e servidores MCP, receita por receita
 - [Guia](docs/pt-br/GUIDE.md) — painel, CLI, projetos existentes, ferramentas envolvidas, serviço do Windows, transportes
 - [Arquitetura](docs/pt-br/ARCHITECTURE.md) — componentes, ciclo de vida das requisições, fronteira de confiança
 - [Modelo de Ameaças](docs/pt-br/THREAT_MODEL.md) — situação por ameaça, garantias e o que não é garantido

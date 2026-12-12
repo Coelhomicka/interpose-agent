@@ -106,6 +106,19 @@ PowerShell, start `-- powershell` instead and use `$env:DEMO_TOKEN`, `$env:INTER
 files), and launch your agent instead of a shell: `interpose run --profile session.yaml -- claude`.
 The [guide](https://github.com/MedusaCloud/interpose-agent/blob/main/docs/en/GUIDE.md) covers each step.
 
+## Use it with your agent
+
+| Agent or tool | How |
+| --- | --- |
+| Claude Code | `interpose run --profile session.yaml -- claude`, plus the skill: `/plugin install interpose --marketplace MedusaCloud/interpose-agent` |
+| Codex CLI, Gemini CLI | `interpose run --profile session.yaml -- codex` (or `gemini`) |
+| VS Code, Cursor | close every window, then `interpose run --profile session.yaml -- code .` |
+| OpenAI, Anthropic SDKs, LangChain | the reference is the API key, the broker is the base URL |
+| `gh`, `git`, `curl`, MCP servers | nothing to change: the session's `HTTPS_PROXY` goes through the broker |
+
+[Integrations](https://github.com/MedusaCloud/interpose-agent/blob/main/docs/en/INTEGRATIONS.md) has a recipe for each, with how it was checked and the
+gotchas, such as a policy for your agent's own model host.
+
 ## How it works
 
 ```mermaid
@@ -211,6 +224,7 @@ Guaranteed today:
 
 ## Documentation
 
+- [Integrations](https://github.com/MedusaCloud/interpose-agent/blob/main/docs/en/INTEGRATIONS.md) — Claude Code, Codex, editors, SDKs, CLIs and MCP servers, recipe by recipe
 - [Guide](https://github.com/MedusaCloud/interpose-agent/blob/main/docs/en/GUIDE.md) — dashboard, CLI, existing projects, wrapping tools, Windows service, transports
 - [Architecture](https://github.com/MedusaCloud/interpose-agent/blob/main/docs/en/ARCHITECTURE.md) — components, request lifecycle, trust boundary
 - [Threat Model](https://github.com/MedusaCloud/interpose-agent/blob/main/docs/en/THREAT_MODEL.md) — per-threat status, guarantees and non-guarantees

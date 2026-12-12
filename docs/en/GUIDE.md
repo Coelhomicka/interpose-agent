@@ -1,4 +1,4 @@
-[README](../../README.md) · **Guide** · [Documentation index](../README.md)
+[README](../../README.md) · **Guide** · [Integrations](INTEGRATIONS.md) · [Documentation index](../README.md)
 
 # Interpose guide
 

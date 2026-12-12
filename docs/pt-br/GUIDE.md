@@ -1,4 +1,4 @@
-[README](../../README.pt-br.md) · **Guia** · [Índice da documentação](../README.md)
+[README](../../README.pt-br.md) · **Guia** · [Integrações](INTEGRATIONS.md) · [Índice da documentação](../README.md)
 
 # Guia do Interpose
 
