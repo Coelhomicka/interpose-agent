@@ -55,6 +55,18 @@ pip-compile --generate-hashes --allow-unsafe --strip-extras --no-emit-index-url 
 
 Run it on Windows: the lock serves the Windows service and resolves Windows-only markers.
 
+### Releasing
+
+1. In one pull request, set `version` in `pyproject.toml` and move the `## [Unreleased]` entries of
+   `CHANGELOG.md` under the new version.
+2. After it merges, tag the merge commit (`git tag -a vX.Y.Z -m "Interpose X.Y.Z"`), push the tag,
+   and publish a GitHub release from it.
+3. Publishing the release runs `.github/workflows/release.yml`. It checks that the tag matches the
+   version, builds the wheel and sdist, attests their provenance, uploads them to PyPI through
+   Trusted Publishing (no API token exists anywhere), and attaches them to the release.
+
+Verify a downloaded package with `gh attestation verify <file> --repo MedusaCloud/interpose-agent`.
+
 ### Branch protection
 
 `main` only changes through pull requests that pass CI and CodeQL. Actions in workflows are
