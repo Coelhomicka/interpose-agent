@@ -17,7 +17,7 @@ saves a round trip.
 ## Development setup
 
 ```bash
-git clone https://github.com/Coelhomicka/interpose-agent.git
+git clone https://github.com/MedusaCloud/interpose-agent.git
 cd interpose-agent
 
 python -m venv .venv
