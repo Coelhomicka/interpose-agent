@@ -33,6 +33,13 @@ def test_requires_login(setup):
     assert client.get("/api/state").status_code == 401
 
 
+def test_login_gate_assets_are_public(setup):
+    _, _, client = setup
+
+    assert client.get("/app.css").status_code == 200
+    assert client.get("/favicon.svg").status_code == 200
+
+
 def test_login_token_is_single_use(setup):
     _, auth, client = setup
     login(client, auth)

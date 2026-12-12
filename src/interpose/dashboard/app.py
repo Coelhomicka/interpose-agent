@@ -322,7 +322,7 @@ def create_dashboard_app(
 
         session_id = request.cookies.get(SESSION_COOKIE)
         csrf = auth.csrf_for(session_id)
-        public = path in {"/login", "/app.css"}
+        public = path in {"/login", "/app.css", "/favicon.svg"}
         if not public and csrf is None:
             if path.startswith("/api/") or path == "/app.js":
                 response: Response = JSONResponse({"detail": "login required"}, status_code=401)
