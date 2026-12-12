@@ -10,6 +10,11 @@ Entries that change a security guarantee are marked **[security]**.
 
 ## [Unreleased]
 
+### Project
+
+- Releases are published to PyPI from GitHub Actions with Trusted Publishing, and the wheel and sdist
+  carry build-provenance attestations (`gh attestation verify`).
+
 ## [0.2.0] - 2026-12-11
 
 ### Project
