@@ -80,10 +80,9 @@ _LOGIN_REQUIRED_PAGE = """<!doctype html>
 <path d="M146 416C185 265 255 150 360 75L280 225H355L205 350Z" fill="#fff"/></svg>
 <span translate="no">Interpose</span></h1>
 <p>{message}</p>
-<p>Open the link printed by <code>interpose up</code> in your terminal.
-Each link works once; restart <code>interpose up</code> for a new one.</p>
-<p class="gate-foot"><span translate="no">Interpose</span> is open source by
-<span translate="no">Medusa Cloud</span>.</p>
+<p>Open the link printed by <code translate="no">interpose up</code> in your terminal.
+Each link works once; restart <code translate="no">interpose up</code> for a new one.</p>
+<p class="gate-foot" translate="no">Interpose · open source by Medusa Cloud</p>
 </main></body></html>"""
 
 
