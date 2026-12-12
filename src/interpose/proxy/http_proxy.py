@@ -35,7 +35,18 @@ _HOP_BY_HOP_HEADERS = {
     "host",
     "content-length",
     "x-interpose-scheme",
+    "x-interpose-forwarded",
 }
+
+# Added to every request the broker forwards to a loopback address. The broker binds
+# only loopback, so a request that reaches it again (addressed to the broker itself,
+# directly or through the HTTPS_PROXY port) carries this, and is refused instead of
+# being forwarded until the broker runs out of sockets.
+_LOOP_HEADER = "x-interpose-forwarded"
+_NOT_A_DESTINATION = (
+    "This is the Interpose broker, not a destination. Address an API as "
+    "/proxy/<host>/<path>, for example /proxy/api.github.com/user."
+)
 
 
 # httpx decodes the upstream body, so the encoding header no longer describes what
@@ -49,6 +60,17 @@ _REDACTABLE_CODINGS = {"identity", "gzip", "x-gzip", "deflate"}
 # scope, then global. Plain ``/proxy/...`` uses the broker's own scope. A long-lived
 # broker (the OS service) serves every project, so the project travels in the URL.
 _PROJECT_PREFIX_RE = re.compile(r"^p/([a-z0-9][a-z0-9-]{0,62})/(proxy/.*)$", re.DOTALL)
+
+def _addresses_this_broker(target: ProxyTarget, server: Any) -> bool:
+    """True when the target is the loopback address and port this request arrived on."""
+    if not server or len(server) < 2 or not is_loopback_authority(target.host):
+        return False
+    try:
+        port = urlsplit(f"//{target.host}").port
+    except ValueError:
+        return False
+    return (port or (443 if target.scheme == "https" else 80)) == server[1]
+
 
 def _filtered_headers(headers: dict[str, str]) -> dict[str, str]:
     return {
@@ -260,6 +282,12 @@ def create_proxy_app(container: RuntimeContainer | None = None, *, upstream_veri
         if rejection is not None:
             return Response(content=f"Forbidden: {rejection}", status_code=403)
 
+        if _LOOP_HEADER in request.headers:
+            return Response(
+                content="Loop Detected: the destination is an Interpose broker. " + _NOT_A_DESTINATION,
+                status_code=508,
+            )
+
         policy_engine = runtime.policy_engine
         secret_store = runtime.secret_store
         project_match = _PROJECT_PREFIX_RE.match(path)
@@ -302,6 +330,8 @@ def create_proxy_app(container: RuntimeContainer | None = None, *, upstream_veri
                     fallback_path=path,
                     fallback_query=request.url.query,
                 )
+            if _addresses_this_broker(target, request.scope.get("server")):
+                return Response(content=_NOT_A_DESTINATION, status_code=404)
             base_url = verified_upstream_url(target)
         except ValueError as exc:
             return Response(content=str(exc), status_code=400)
@@ -373,6 +403,8 @@ def create_proxy_app(container: RuntimeContainer | None = None, *, upstream_veri
                 key: value for key, value in resolved_headers.items() if key.lower() != "accept-encoding"
             }
             resolved_headers["accept-encoding"] = "gzip, deflate"
+            if is_loopback_authority(target.host):
+                resolved_headers[_LOOP_HEADER] = "1"
 
             request_content: Any = None
             request_json: Any = None

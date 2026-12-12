@@ -247,3 +247,41 @@ def test_binary_redaction_survives_invalid_utf8():
     payload = b"\xff\xfe" + SECRET_VALUE.encode() + b"\x80"
 
     assert engine.redact_bytes(payload) == b"\xff\xfe[REDACTED]\x80"
+
+
+@pytest.mark.parametrize("path", ["/health", "/", "/proxy/127.0.0.1:9876/health", "/proxy/localhost:9876/x"])
+def test_request_addressed_to_the_broker_itself_is_not_forwarded(client, monkeypatch, path):
+    # `curl http://127.0.0.1:9876/health` used to be forwarded to the broker, which
+    # forwarded it again, until the broker ran out of sockets.
+    upstream = _Upstream()
+    upstream.install(monkeypatch)
+
+    response = client.get(path)
+
+    assert response.status_code == 404
+    assert "/proxy/<host>/<path>" in response.text
+    assert upstream.calls == []
+
+
+def test_request_already_forwarded_by_a_broker_is_refused(client, monkeypatch):
+    upstream = _Upstream()
+    upstream.install(monkeypatch)
+
+    response = client.get("/proxy/api.github.com/zen", headers={"X-Interpose-Forwarded": "1"})
+
+    assert response.status_code == 508
+    assert upstream.calls == []
+
+
+def test_loopback_upstreams_carry_the_loop_marker(client, monkeypatch):
+    # Another local port may be a broker too (the HTTPS_PROXY port, a second broker):
+    # the marker is what stops a loop through it.
+    upstream = _Upstream()
+    upstream.install(monkeypatch)
+
+    assert client.get("/proxy/127.0.0.1:3000/status").status_code == 200
+    assert client.get("/proxy/api.github.com/zen").status_code == 200
+
+    local, remote = upstream.calls
+    assert local["headers"].get("x-interpose-forwarded") == "1"
+    assert "x-interpose-forwarded" not in {name.lower() for name in remote["headers"]}

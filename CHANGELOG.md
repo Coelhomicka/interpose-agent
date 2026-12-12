@@ -10,6 +10,14 @@ Entries that change a security guarantee are marked **[security]**.
 
 ## [Unreleased]
 
+### Fixed
+
+- **[security]** A request addressed to the broker itself (`curl http://127.0.0.1:9876/health`)
+  was forwarded to the broker again and again until it ran out of sockets, which any local process
+  could use to take the broker down. It now answers `404` with how to address an API, and every
+  request the broker forwards to a loopback address carries `X-Interpose-Forwarded`, so a loop
+  through another local port (such as the `HTTPS_PROXY` port) stops at `508 Loop Detected`.
+
 ## [0.2.0] - 2026-12-11
 
 ### Project
