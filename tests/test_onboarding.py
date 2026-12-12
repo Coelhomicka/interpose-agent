@@ -14,10 +14,10 @@ from typer.testing import CliRunner
 
 from interpose.cli.main import app
 from interpose.container import create_container
-from interpose.core.policies import PolicyDocument
+from interpose.core.policies import PolicyDocument, RequestLocation
 from interpose.dashboard.app import DashboardAuth, DashboardContext, create_dashboard_app
 from interpose.onboarding.importer import apply, plan
-from interpose.onboarding.providers import identify
+from interpose.onboarding.providers import identify, provider
 from interpose.onboarding.scanner import scan
 
 GH = "ghp_" + "a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8"
@@ -117,6 +117,16 @@ def test_provider_name_wins_over_generic_shape():
     assert identify("DEEPSEEK_API_KEY", "sk-" + "a" * 32).id == "deepseek"
     assert identify("SOMETHING", "sk-" + "a" * 32).id == "openai"
     assert identify("X", AN).id == "anthropic"
+
+
+def test_anthropic_template_accepts_both_sdk_headers():
+    # The Python SDK 2.x sends `Authorization: Bearer`; raw HTTP examples use `x-api-key`.
+    anthropic = provider("anthropic")
+    assert anthropic is not None
+    slots = PolicyDocument.model_validate(anthropic.policy("secret://anthropic/prod")).injection_slots()
+    for header in ("x-api-key", "authorization"):
+        assert any(slot.matches(RequestLocation(kind="header", name=header)) for slot in slots)
+    assert not any(slot.matches(RequestLocation(kind="body")) for slot in slots)
 
 
 def test_plan_moves_brokerable_and_reports_the_rest(project):

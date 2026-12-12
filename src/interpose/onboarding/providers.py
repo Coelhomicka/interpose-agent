@@ -55,7 +55,9 @@ def _p(pattern: str) -> re.Pattern[str]:
 
 # Order matters: more specific value patterns come first (``sk-ant-`` before ``sk-``).
 PROVIDERS: tuple[Provider, ...] = (
-    Provider("anthropic", "Anthropic", ("api.anthropic.com",), (("header", "x-api-key"),),
+    # The official SDKs send the key as `Authorization: Bearer` (Python 2.x); older clients and
+    # raw HTTP examples use `x-api-key`. Accept both so neither gets a 403.
+    Provider("anthropic", "Anthropic", ("api.anthropic.com",), (("header", "x-api-key"), ("header", "authorization")),
              ("ANTHROPIC_API_KEY", "CLAUDE_API_KEY"), _p(r"sk-ant-[A-Za-z0-9_-]{20,}"),
              extra={"base_url_env": "ANTHROPIC_BASE_URL", "base_path": ""}),
     Provider("openrouter", "OpenRouter", ("openrouter.ai",), env_names=("OPENROUTER_API_KEY",),
