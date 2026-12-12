@@ -77,11 +77,13 @@ _LOGIN_REQUIRED_PAGE = """<!doctype html>
 <body class="gate"><main class="gate-card">
 <h1><svg viewBox="0 0 512 512" aria-hidden="true" class="brand-mark">
 <circle cx="256" cy="256" r="256" fill="#42E7C3"/>
-<path d="M146 416C185 265 255 150 360 75L280 225H355L205 350Z" fill="#fff"/></svg><span translate="no">Interpose</span></h1>
+<path d="M146 416C185 265 255 150 360 75L280 225H355L205 350Z" fill="#fff"/></svg>
+<span translate="no">Interpose</span></h1>
 <p>{message}</p>
 <p>Open the link printed by <code>interpose up</code> in your terminal.
 Each link works once; restart <code>interpose up</code> for a new one.</p>
-<p class="gate-foot"><span translate="no">Interpose</span> is open source by <span translate="no">Medusa Cloud</span>.</p>
+<p class="gate-foot"><span translate="no">Interpose</span> is open source by
+<span translate="no">Medusa Cloud</span>.</p>
 </main></body></html>"""
 
 
