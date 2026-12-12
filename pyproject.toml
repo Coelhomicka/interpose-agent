@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "interpose"
-version = "0.1.0"
+version = "0.2.0"
 description = "Credential interposition for untrusted AI agents: the agent holds a reference, a trusted broker holds the key"
 readme = "README.md"
 requires-python = ">=3.12"

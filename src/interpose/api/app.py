@@ -6,6 +6,7 @@ import secrets
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
+from .._version import __version__
 from ..container import RuntimeContainer, create_container
 from ..core.local_guard import browser_request_rejection, is_loopback_authority
 from ..core.policies import PolicyDocument
@@ -60,7 +61,7 @@ def create_app(container: RuntimeContainer | None = None, *, admin_token: str | 
     """
     runtime = container or create_container()
     token = admin_token or generate_admin_token()
-    app = FastAPI(title="Interpose Admin API", version="0.1.0", docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="Interpose Admin API", version=__version__, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.admin_token = token
 
     @app.middleware("http")
